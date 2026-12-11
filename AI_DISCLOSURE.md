@@ -4,7 +4,7 @@
 
 I used **Claude (Anthropic)** for Release 2.
 
-- **Generated:** `src/budget_manager/analysis.py`, the Release 2 commands in
+- **Generated parts of:** `src/budget_manager/analysis.py`, the Release 2 commands in
   `cli.py` (`analyse`, `filter`, `export`), `tests/test_analysis.py`, the sample
   files `data/sample_valid.csv` and `data/sample_invalid.csv`, the exported
   examples in `reports/`, and the drafts of `README.md` and `DESIGN.md`.
