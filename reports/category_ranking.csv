@@ -1,0 +1,11 @@
+currency,category,total_spent,total_expenses_in_currency,share_of_expenses
+EUR,rent,1950.00,3011.99,64.7%
+EUR,shopping,330.99,3011.99,11.0%
+EUR,food,285.70,3011.99,9.5%
+EUR,utilities,265.30,3011.99,8.8%
+EUR,transport,120.00,3011.99,4.0%
+EUR,health,35.00,3011.99,1.2%
+EUR,entertainment,25.00,3011.99,0.8%
+USD,entertainment,80.00,160.00,50.0%
+USD,transport,58.00,160.00,36.2%
+USD,food,22.00,160.00,13.8%

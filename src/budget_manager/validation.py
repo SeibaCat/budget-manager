@@ -3,6 +3,7 @@
 Used at the boundaries only (user input in the CLI and rows from the file).
 """
 
+import re
 from datetime import date
 
 from .models import CATEGORIES, CURRENCIES, FIELDS, KINDS, Transaction
@@ -10,6 +11,18 @@ from .models import CATEGORIES, CURRENCIES, FIELDS, KINDS, Transaction
 
 class ValidationError(ValueError):
     """Error with a message the user can read and act on."""
+
+
+class DataError(Exception):
+    """Problem with a whole file (missing file, missing columns, no data)."""
+
+
+def parse_id(text):
+    # Rule: "T" followed by digits, e.g. T001. next_id() relies on this format.
+    tx_id = text.strip()
+    if not re.fullmatch(r"T\d+", tx_id):
+        raise ValidationError(f"id must be T followed by digits, like T001 (got '{text}').")
+    return tx_id
 
 
 def parse_date(text):
@@ -43,7 +56,9 @@ def parse_amount(text):
         amount = float(text)
     except ValueError:
         raise ValidationError(f"amount must be a number (got '{text}').")
-    if not 0 < amount < float("inf"):  # also catches "nan" and "inf"
+    if amount != amount or amount in (float("inf"), float("-inf")):  # nan / inf
+        raise ValidationError(f"amount must be a finite number (got '{text}').")
+    if amount <= 0:
         raise ValidationError(f"amount must be > 0 (got {text}).")
     return amount
 
@@ -71,5 +86,5 @@ def transaction_from_row(row):
     for field in FIELDS:
         if not (row.get(field) or "").strip():
             raise ValidationError(f"{field} is missing.")
-    return make_transaction(row["id"].strip(), row["date"], row["kind"],
+    return make_transaction(parse_id(row["id"]), row["date"], row["kind"],
                             row["category"], row["amount"], row["currency"])
