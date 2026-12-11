@@ -224,3 +224,9 @@ budget-manager/
 │   └── cli.py                 # commands (no calculations here)
 └── tests/
 ```
+
+## Reviewed version
+
+Code commit: `d8c7eef9170f105942fdec77cf62b7653e34a7ba`
+
+The only commit after it adds this section to the README.
